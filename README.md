@@ -24,4 +24,4 @@ npm run dev
 
 ## Tecnologie
 
-React 19, TypeScript 7 in modalità strict, Vite 8.
+React 19, TypeScript 7 in modalità strict, Vite 8. Font Fraunces e Instrument Sans, ospitati con Fontsource.

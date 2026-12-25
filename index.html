@@ -6,6 +6,18 @@
     <meta name="color-scheme" content="light dark" />
     <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#111111" media="(prefers-color-scheme: dark)" />
+    <script>
+      // Prima del primo disegno: il tema scelto l'ultima volta oppure, se manca, quello del sistema.
+      // Così la pagina non lampeggia da un tema all'altro. La chiave è la stessa di src/theme.ts.
+      (() => {
+        let theme = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        try {
+          const saved = localStorage.getItem("am-ui-theme");
+          if (saved === "light" || saved === "dark") theme = saved;
+        } catch {}
+        document.documentElement.dataset.theme = theme;
+      })();
+    </script>
     <meta name="description" content="Un piccolo design system React in stile editoriale: componenti da provare dal vivo, con il codice da copiare e le note di accessibilità." />
     <meta name="author" content="Alessio Montebello" />
     <title>AM UI — componenti React, impaginati come una rivista</title>
