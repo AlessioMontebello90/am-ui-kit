@@ -1,0 +1,46 @@
+# Istruzioni del progetto AM UI
+
+## Obiettivo
+
+AM UI è un piccolo design system React in stile editoriale: Button, Chip, Card, Tabs e Dialog, presentati da una vetrina dove si provano dal vivo, se ne copia il codice e se ne leggono le note di accessibilità, con tema chiaro e scuro e una rivista in 3D. È anche un progetto di apprendimento: Alessio Montebello lo costruisce un passo alla volta per imparare varianti con union type, `children`, gestione del focus, temi con custom properties, animazioni e 3D. Quando sarà online entrerà nella sezione Progetti del suo portfolio.
+
+## Come insegnare mentre si sviluppa
+
+- Comunica in italiano, con un tono semplice e rispettoso; non dare per scontati i concetti frontend.
+- Procedi per passaggi piccoli. Prima di un cambiamento sostanziale, spiega in poche righe cosa si farà e perché.
+- Introduci al massimo uno o due concetti nuovi alla volta e collegali ai file concreti del progetto.
+- Quando usi React, spiega componenti, JSX, props, stato ed eventi nel punto in cui servono.
+- Quando usi TypeScript, spiega i tipi introdotti e il problema che prevengono; preferisci tipi semplici e specifici.
+- Quando aggiungi un'animazione, spiega cosa si muove, perché, e cosa succede con «Riduci movimento».
+- I concetti già visti in Contrasto AA (percorso di avvio, script, `tsconfig`, controllo di `null`, font con Fontsource) si richiamano in breve, senza rispiegarli da capo.
+- Dopo ogni milestone, riassumi cosa è cambiato, cosa si è imparato e come verificarlo. Proponi un esercizio breve quando è utile, senza bloccare il lavoro.
+- Non sostituire codice funzionante con una soluzione più complessa solo per introdurre una nuova libreria o pattern.
+
+## Stack e architettura
+
+- React, TypeScript in modalità strict e Vite, come il portfolio e Contrasto AA. È una pagina unica (`index.html` → `src/main.tsx` → `src/App.tsx`) senza backend.
+- Libreria e vetrina restano separate: i componenti di AM UI vanno in `src/components/`, uno per cartella con i suoi stili; la vetrina, cioè le pagine che li mostrano, li importa come farebbe un altro progetto. Un componente non dipende mai dalla vetrina.
+- Stile editoriale «C · Indipendente», scelto il 25/12/2026: titoli in Fraunces, testi e componenti in Instrument Sans, ospitati in locale con Fontsource. Quasi solo bianco e nero con un accento verde bosco: `#0b7a4b` nel tema chiaro (5,38:1 sul bianco) e `#4fd49a` nel tema scuro (10,08:1 sul nero `#111111`). Neutri: `#ffffff` e `#111111`, testo secondario `#5c5c5c` / `#a3a3a3`, linee sottili `#d4d4d4` / `#3a3a3a`. Tanto spazio bianco, linee sottili al posto delle ombre, angoli vivi (i chip sono arrotondati).
+- I valori dello stile sono token (custom properties in `:root`), definiti una volta per il tema chiaro e una per lo scuro. Verifica il contrasto (WCAG AA) quando abbini testo e sfondo.
+- Movimento: animazioni native (transizioni CSS, `@starting-style`, animazioni legate allo scorrimento, View Transitions), senza librerie. La rivista 3D si fa prima in CSS (`transform`, `perspective`), poi in WebGL con three.js e React Three Fiber, scaricata solo quando entra nello schermo e solo dove WebGL funziona; la versione CSS resta come riserva.
+- Accessibilità WCAG 2.2 AA: navigazione da tastiera con focus visibile e i pattern ARIA giusti (Tabs con le frecce, Dialog che trattiene e poi restituisce il focus), un solo `h1`, etichette per i controlli, esiti non affidati solo al colore, layout leggibile da 320px. Con `prefers-reduced-motion` niente movimento automatico: tutto resta usabile.
+- Non aggiungere dipendenze senza una motivazione concreta e senza parlarne prima. Già previste, da approvare nella loro tappa: i due font (tappa 2), `three` e `@react-three/fiber` (tappa 9).
+- Non inventare contenuti, risultati o immagini: chiedi ad Alessio ciò che manca. Niente dati o nomi di clienti e datori di lavoro.
+
+## Verifica
+
+- `npm run typecheck` controlla i tipi TypeScript.
+- `npm run build` controlla i tipi e crea la build di produzione in `dist/`.
+- Per l'anteprima locale usa `npm run dev`; controlla la pagina a 320px e su desktop, in tema chiaro e scuro, e con «Riduci movimento» attivo.
+- A fine tappa e prima del push: `npm run typecheck` e `npm run build`.
+
+## Pubblicazione
+
+- Repo pubblica `AlessioMontebello90/am-ui-kit` sull'account GitHub personale. Demo su Vercel (piano Hobby, gratuito) all'indirizzo previsto `am-ui-kit.vercel.app`: ogni push su `main` ripubblica il sito.
+- Ritmo scelto da Alessio: si sviluppa in locale, con un commit a fine tappa e nessun push; repo, push e pubblicazione si fanno a progetto finito e verificato (tappa 11). Poi la scheda nel portfolio.
+- Nel terminale l'account `gh` attivo non è quello personale: identità e credenziali dell'account personale sono impostate nella configurazione locale di questa repo.
+- Modifiche alla configurazione di git, commit e push li fa Alessio, oppure si fanno solo su sua richiesta esplicita.
+
+## Memoria del progetto
+
+Leggi `docs/learning-log.md` quando riprendi il lavoro. Aggiornalo dopo una milestone con concetti spiegati, decisioni e il prossimo piccolo argomento da affrontare. È una memoria scritta del progetto, non un addestramento automatico del modello.
