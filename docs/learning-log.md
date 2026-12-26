@@ -4,7 +4,7 @@ Questo file raccoglie i concetti affrontati costruendo AM UI. A ogni milestone s
 
 ## Percorso
 
-Le tappe dalla creazione alla pubblicazione. Una tappa si spunta quando è verificata. Si sviluppa in locale con un commit a fine tappa; repo su GitHub, push e pubblicazione si fanno una sola volta, alla tappa 11.
+Le tappe dalla creazione alla pubblicazione. Una tappa si spunta quando è verificata. Fino alla tappa 7 si è sviluppato in locale, con un commit a fine tappa. Il 26/12/2026 Alessio ha scelto di pubblicare subito: rifinitura e pubblicazione (tappe 10 e 11) vengono prima del Dialog e della rivista in WebGL (tappe 8 e 9), che nel sommario restano «In arrivo». Da allora ogni push su `main` aggiorna il sito.
 
 - [x] 1. Il progetto nasce con Vite, React e TypeScript
 - [x] 2. Fondamenta editoriali: token, font ospitati in locale, tema chiaro e scuro con il cambio a cerchio
@@ -15,7 +15,7 @@ Le tappe dalla creazione alla pubblicazione. Una tappa si spunta quando è verif
 - [x] 7. Tabs: frecce da tastiera e gestione del focus
 - [ ] 8. Dialog: `<dialog>` nativo, entrata animata, focus che entra ed esce
 - [ ] 9. La rivista in WebGL con three.js e React Three Fiber, caricata solo quando serve
-- [ ] 10. Rifinitura: accessibilità, metadati, README con screenshot
+- [x] 10. Rifinitura: accessibilità, metadati, README con screenshot
 - [ ] 11. Pubblicazione: repo pubblica su GitHub e demo su Vercel
 - [ ] 12. Nel portfolio: la scheda del progetto
 
@@ -130,3 +130,15 @@ In `src/magazine/Magazine.css` cambia `perspective: calc(var(--w) * 5.5)` in `ca
 ### Da consolidare
 
 Apri la scheda Tabs in Chrome, clicca su «Colori» (il clic porta lì anche il focus) e prova → ← Home e Fine (sul Mac Fn + ← e Fn + →), poi Tab e Maiuscole + Tab. Poi in `src/components/Tabs/Tabs.tsx` cambia `tabIndex={index === selectedIndex ? 0 : -1}` in `tabIndex={0}` e riprova: il tasto Tab si ferma su ogni linguetta, proprio quello che il roving tabindex evita. Rimettilo. Infine, nello stesso file, togli `"onSelect" | ` da `Omit` e lancia `npm run typecheck`: l'errore è in `TabsExample.tsx`, su `onSelect={setSelected}`, e dice che la funzione dovrebbe essere anche un gestore di eventi del `<div>`. Rimetti `Omit` com'era.
+
+## Milestone 10 — Rifinitura per la pubblicazione
+
+- **Un elenco che non invecchia:** l'apertura prometteva «Button, Chip, Card, Tabs e Dialog: da provare dal vivo», ma il Dialog non c'è ancora. Ora in `src/App.tsx` l'elenco nasce dai dati: prende da `catalog.ts` i componenti con `ready: true` e li unisce con `new Intl.ListFormat("it").format(…)`, che dà «Button, Chip, Card e Tabs». `Intl.ListFormat` è una funzione del browser che sa come ogni lingua unisce un elenco: in inglese scriverebbe «Button, Chip, Card, and Tabs». Quando il Dialog avrà `ready: true`, entrerà da solo nell'elenco.
+- **L'anteprima dei link condivisi (Open Graph):** quando incolli un indirizzo su LinkedIn, WhatsApp o Slack, i loro server scaricano la pagina e cercano nell'`<head>` i tag `<meta property="og:…">`: titolo, descrizione, immagine e indirizzo. Non eseguono JavaScript, quindi i tag stanno in `index.html` e non in un componente React. Gli indirizzi sono completi (`https://am-ui-kit.vercel.app/…`), perché chi legge non è sul nostro sito. L'immagine è `public/social-preview.png`, 1280×640: Vite copia la cartella `public/` così com'è in `dist/`, e il sito la serve come `/social-preview.png`. La stessa immagine si carica a mano su GitHub (Settings → General → Social preview). `<link rel="canonical">` dice ai motori di ricerca qual è l'indirizzo ufficiale: Vercel crea anche un indirizzo di anteprima per ogni versione pubblicata. `twitter:card` chiede l'anteprima con l'immagine grande.
+- **Colori forzati, un bordo al posto dello sfondo:** con il contrasto elevato (per esempio i temi a contrasto di Windows) il browser sostituisce i colori con quelli scelti nel sistema e toglie gli sfondi disegnati, sfumature comprese. La metà piena dell'icona del tema era una sfumatura: il cerchio restava vuoto con tutti e due i temi, e lo stato non si vedeva. Il primo tentativo, `forced-color-adjust: none`, è stato scartato dalle verifiche: con quella regola `currentColor` resta il colore del tema della pagina, e nel tema scuro (`#f2f2f2`) il cerchio diventava grigio chiaro su bianco. Ora la parte piena è un bordo, che i colori forzati tengono e colorano con il colore del sistema. In un cerchio largo `0.9em`, `border-left-width: 0.45em` riempie la metà sinistra: l'angolo interno di un bordo ha un raggio pari al raggio esterno meno lo spessore del bordo, qui `0.45em - 0.45em = 0`, quindi dentro il bordo finisce con una linea dritta. Nel tema scuro `border-width: 0.45em` riempie tutto il cerchio. Verificato misurando i pixel: con la tavolozza chiara e con quella scura, con i due temi della pagina, e con l'icona di prima, che resta vuota. Senza colori forzati l'icona è identica a prima.
+- **Le schermate dalla build vera:** Chrome, pilotato dallo script di verifica, salva le schermate direttamente in WebP, senza programmi in più. `docs/screenshot.webp` (1200×750) apre il README e servirà alla scheda del portfolio; le altre stanno in `docs/screenshots/`, quella del telefono a doppia densità. Il README ha il link alla demo, cosa c'è, l'accessibilità, le schermate e cosa ho imparato, come quello di Contrasto AA. Una cosa trovata: nella schermata del telefono la parte sotto la finestra era vuota, perché Chrome disegna solo quello che sta nella finestra; con `captureBeyondViewport` disegna anche il resto.
+- **Il peso:** JavaScript 75,4 kB compressi, CSS 4,7 kB, come prima. L'anteprima social (84 kB) la scaricano solo i siti che mostrano l'anteprima del link, non chi visita la pagina.
+
+### Da consolidare
+
+In Chrome apri DevTools → Rendering (menu ⋮ → More tools) e imposta «Emulate CSS media feature forced-colors» su `active`: guarda l'icona del tema, premi il pulsante e guardala di nuovo. Poi in `src/index.css` cambia `border-left-width: 0.45em` in `0.3em`: ora il raggio interno vale `0.45em - 0.3em = 0.15em`, e la metà piena diventa una falce di luna. Rimetti `0.45em`. Quando il sito è online, incolla il suo indirizzo nel Post Inspector di LinkedIn (linkedin.com/post-inspector) e guarda l'anteprima costruita dai tag `og:`.

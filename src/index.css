@@ -82,18 +82,21 @@ code {
 }
 
 /* Il pulsante del tema è un Button "quiet": qui c'è solo la sua icona, un cerchio disegnato dal CSS,
-   pieno a metà con il tema chiaro e tutto pieno con lo scuro. */
+   pieno a metà con il tema chiaro e tutto pieno con lo scuro. La parte piena è un bordo spesso e non uno
+   sfondo: con i colori a contrasto elevato il browser toglie gli sfondi disegnati, mentre i bordi restano
+   e prendono il colore del sistema. */
 .theme-toggle::before {
   content: "";
   width: 0.9em;
   height: 0.9em;
   border: 1px solid currentColor;
+  /* Largo metà cerchio, il bordo sinistro riempie la metà sinistra; dentro, il bordo finisce con una linea dritta. */
+  border-left-width: 0.45em;
   border-radius: 50%;
-  background: linear-gradient(90deg, currentColor 50%, transparent 50%);
 }
 
 .theme-toggle[aria-pressed="true"]::before {
-  background: currentColor;
+  border-width: 0.45em;
 }
 
 /* Apertura: il titolo e, accanto, la rivista in 3D (sul telefono la rivista va sotto il titolo) */

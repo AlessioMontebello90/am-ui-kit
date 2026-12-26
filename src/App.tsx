@@ -1,7 +1,14 @@
+import { CATALOG } from "./catalog";
 import { CatalogSection } from "./CatalogSection";
 import { Magazine } from "./magazine/Magazine";
 import { Showcase } from "./Showcase";
 import { ThemeToggle } from "./ThemeToggle";
+
+// I componenti pronti, elencati come si scrive in italiano: «Button, Chip, Card e Tabs».
+// Quando un componente diventa pronto in catalog.ts, entra da solo nell'elenco.
+const READY_NAMES = new Intl.ListFormat("it").format(
+  CATALOG.filter((entry) => entry.ready).map((entry) => entry.name),
+);
 
 export function App() {
   return (
@@ -19,8 +26,7 @@ export function App() {
               Componenti React, impaginati come una <em>rivista</em>.
             </h1>
             <p className="deck">
-              Button, Chip, Card, Tabs e Dialog: da provare dal vivo, con il codice da copiare e le note di
-              accessibilità.
+              {READY_NAMES}: da provare dal vivo, con il codice da copiare e le note di accessibilità.
             </p>
             <p className="status">In costruzione</p>
           </div>
