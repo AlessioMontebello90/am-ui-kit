@@ -13,11 +13,13 @@ Le tappe dalla creazione alla pubblicazione. Una tappa si spunta quando è verif
 - [x] 5. La vetrina: impaginazione, anteprime dal vivo, codice da copiare, linee che si disegnano scorrendo
 - [x] 6. La rivista 3D in CSS: `perspective`, facce, luce simulata, trascinamento
 - [x] 7. Tabs: frecce da tastiera e gestione del focus
-- [ ] 8. Dialog: `<dialog>` nativo, entrata animata, focus che entra ed esce
-- [ ] 9. La rivista in WebGL con three.js e React Three Fiber, caricata solo quando serve
+- [ ] 8. Dialog: `<dialog>` nativo, entrata animata, focus che entra ed esce (rimandata)
+- [ ] 9. La rivista in WebGL con three.js e React Three Fiber, caricata solo quando serve (rimandata)
 - [x] 10. Rifinitura: accessibilità, metadati, README con screenshot
-- [ ] 11. Pubblicazione: repo pubblica su GitHub e demo su Vercel
-- [ ] 12. Nel portfolio: la scheda del progetto
+- [x] 11. Pubblicazione: repo pubblica su GitHub e demo su Vercel
+- [x] 12. Nel portfolio: la scheda del progetto
+
+Il 26/12/2026 il progetto si è chiuso con la tappa 12. Le tappe 8 e 9 restano possibili: se si riprendono, ogni push su `main` le pubblica.
 
 ## Milestone 1 — Il progetto nasce con Vite
 
@@ -142,3 +144,23 @@ Apri la scheda Tabs in Chrome, clicca su «Colori» (il clic porta lì anche il 
 ### Da consolidare
 
 In Chrome apri DevTools → Rendering (menu ⋮ → More tools) e imposta «Emulate CSS media feature forced-colors» su `active`: guarda l'icona del tema, premi il pulsante e guardala di nuovo. Poi in `src/index.css` cambia `border-left-width: 0.45em` in `0.3em`: ora il raggio interno vale `0.45em - 0.3em = 0.15em`, e la metà piena diventa una falce di luna. Rimetti `0.45em`. Quando il sito è online, incolla il suo indirizzo nel Post Inspector di LinkedIn (linkedin.com/post-inspector) e guarda l'anteprima costruita dai tag `og:`.
+
+## Milestone 11 e 12 — Online e nel portfolio
+
+- **Vercel dal terminale:** `vercel login` collega la CLI all'account; si conferma un codice nel browser. `vercel link` collega la cartella a un progetto Vercel e scrive in `.vercel/project.json` quale; la cartella `.vercel` resta fuori da git. `vercel git connect` fa seguire al progetto la repo GitHub: da allora ogni push su `main` diventa una pubblicazione. `vercel ls am-ui-kit` mostra le pubblicazioni e il loro stato.
+- **L'errore, e come si è visto:** alla domanda «Link to existing project?» la risposta è stata «yes», con il progetto del portfolio. `git connect` ha poi sostituito la repo del portfolio con quella di AM UI, e il push ha pubblicato AM UI all'indirizzo del portfolio. Due segnali: `am-ui-kit.vercel.app` rispondeva 404, e in `.vercel/project.json` c'era `"projectName":"alessiomontebello"`.
+- **La riparazione:**
+  - `vercel promote` ha rimesso online in 3 secondi la pubblicazione precedente del portfolio, senza ricostruirla. È stato scelto `promote` e non `rollback`: dopo un rollback Vercel smette di pubblicare da solo i push successivi, dopo un `promote` no.
+  - `vercel git connect` con l'indirizzo della repo `portfolio` ha ridato al progetto la sua repo.
+  - Per AM UI `vercel link --yes` ha creato un progetto nuovo con il nome della cartella, `am-ui-kit`, con le impostazioni di Vite riconosciute da sola.
+  - Un commit vuoto (`git commit --allow-empty`) ha fatto partire la prima pubblicazione dalla repo.
+  - Verificato con l'API di Vercel: ogni progetto segue la sua repo.
+- **Due trappole del terminale:**
+  - In zsh il `#` non è un commento nei comandi incollati, a meno di attivare `interactivecomments`: l'apostrofo di «l'account» in un commento ha aperto delle virgolette, e il terminale aspettava con `quote>`. Ctrl+C annulla tutto, senza eseguire niente.
+  - «Pull environment variables? yes» crea `.env.local` con le variabili del progetto, di solito un token d'accesso temporaneo. Git lo ignora, ma AM UI non ne ha bisogno: è stato cancellato.
+- **Online:** `am-ui-kit.vercel.app` risponde con `canonical`, `og:url`, `og:image` e l'anteprima social da 1280×640; l'indirizzo è anche nel campo «Website» della repo.
+- **Nel portfolio:** la scheda «02 · AM UI» è in `src/data/projects.ts` del portfolio, descritta nella Milestone 22 del suo diario. Le schede ora stanno in colonne uguali, e «In arrivo» è diventata «03».
+
+### Da consolidare
+
+Nel terminale, nella cartella del progetto, lancia `cat .vercel/project.json`: è il primo controllo da fare prima di un push, quando una cartella è appena stata collegata a Vercel. Poi `vercel ls am-ui-kit`: in cima trovi la pubblicazione di questo commit, con l'età e lo stato. Infine incolla `https://am-ui-kit.vercel.app` nel Post Inspector di LinkedIn e guarda l'anteprima.
