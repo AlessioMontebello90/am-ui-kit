@@ -200,6 +200,45 @@ h2 {
   font-size: var(--text-small);
 }
 
+/* Filtri e sommario: i chip accendono e spengono le card */
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-xs);
+  margin: var(--space-xl) 0 0;
+}
+
+.filters__label {
+  margin-right: var(--space-xs);
+  font-size: var(--text-label);
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.catalog {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr));
+  gap: var(--space-l);
+  margin: var(--space-l) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.catalog > li {
+  display: grid;
+}
+
+.catalog__state {
+  margin-top: auto;
+  padding-top: var(--space-s);
+  border-top: var(--line-thin);
+  color: var(--color-ink);
+  font-size: var(--text-small);
+  font-weight: 600;
+}
+
 /* Cambio di tema: niente dissolvenza, la pagina nuova si apre a cerchio (l'animazione è in ThemeToggle.tsx) */
 ::view-transition-old(root),
 ::view-transition-new(root) {

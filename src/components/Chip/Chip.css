@@ -1,0 +1,90 @@
+/* Chip di AM UI: un interruttore a forma di pillola. Usa solo i token di tokens.css. */
+
+.am-chip {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2xs);
+  min-height: var(--control-height-small);
+  padding: var(--space-2xs) var(--space-s);
+  border: 1px solid var(--color-ink);
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--color-ink);
+  font-family: var(--font-text);
+  font-size: var(--text-small);
+  font-weight: 500;
+  line-height: 1.2;
+  cursor: pointer;
+  transition:
+    background-color var(--duration-fast) ease,
+    border-color var(--duration-fast) ease,
+    color var(--duration-fast) ease,
+    transform var(--duration-fast) var(--ease-out);
+}
+
+.am-chip:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: var(--focus-offset);
+}
+
+.am-chip:enabled:active {
+  transform: translateY(1px);
+}
+
+/* Acceso: lo stato che leggono gli screen reader (aria-pressed) è lo stesso che decide l'aspetto. */
+.am-chip[aria-pressed="true"] {
+  background: var(--color-ink);
+  color: var(--color-paper);
+}
+
+.am-chip:disabled {
+  border-color: var(--color-line);
+  color: var(--color-ink-muted);
+  cursor: not-allowed;
+}
+
+.am-chip[aria-pressed="true"]:disabled {
+  background: var(--color-line);
+}
+
+/* La spunta: lo stato non si capisce solo dal colore, nemmeno con i colori a contrasto elevato. */
+.am-chip__check {
+  flex: none;
+  width: 1em;
+  height: 1em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  animation: am-chip-check var(--duration-fast) var(--ease-out);
+}
+
+@keyframes am-chip-check {
+  from {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+}
+
+@media (hover: hover) {
+  .am-chip:enabled:hover {
+    background: var(--color-tint);
+  }
+
+  .am-chip[aria-pressed="true"]:enabled:hover {
+    border-color: var(--color-ink-muted);
+    background: var(--color-ink-muted);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .am-chip {
+    transition: none;
+  }
+
+  .am-chip__check {
+    animation: none;
+  }
+}

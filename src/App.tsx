@@ -1,4 +1,5 @@
 import { ButtonDemo } from "./ButtonDemo";
+import { ChipCardDemo } from "./ChipCardDemo";
 import { ThemeToggle } from "./ThemeToggle";
 
 export function App() {
@@ -23,6 +24,7 @@ export function App() {
         </div>
 
         <ButtonDemo />
+        <ChipCardDemo />
       </main>
     </div>
   );

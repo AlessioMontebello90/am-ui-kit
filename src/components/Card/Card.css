@@ -1,0 +1,84 @@
+/* Card di AM UI: un riquadro tra linee sottili. Usa solo i token di tokens.css. */
+
+.am-card {
+  display: grid;
+}
+
+.am-card__surface {
+  box-sizing: border-box;
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  padding: var(--space-l);
+  border: var(--line-thin);
+  background: var(--color-paper);
+  color: var(--color-ink);
+}
+
+.am-card__kicker {
+  margin: 0;
+  color: var(--color-accent);
+  font-family: var(--font-text);
+  font-size: var(--text-label);
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.am-card__heading {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--text-title);
+  font-weight: 400;
+  line-height: 1.1;
+}
+
+.am-card__body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--space-s);
+  margin-top: var(--space-2xs);
+  color: var(--color-ink-muted);
+  font-family: var(--font-text);
+}
+
+/* Toglie i margini a quello che c'è dentro; con :where() la regola pesa zero, e chi usa la card può cambiarla. */
+:where(.am-card__body) > * {
+  margin: 0;
+}
+
+/* Inclinazione: la card ruota verso il puntatore e un riflesso verde lo segue, sotto il testo. */
+.am-card--tilt .am-card__surface {
+  transition: transform 500ms var(--ease-out);
+}
+
+/* Solo con il mouse e senza «Riduci movimento»: a riposo la card è piatta e senza riflesso. */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .am-card--tilt:hover .am-card__surface {
+    transform: perspective(900px) rotateX(var(--am-card-tilt-x, 0deg)) rotateY(var(--am-card-tilt-y, 0deg));
+  }
+
+  .am-card--tilt:hover .am-card__surface::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: radial-gradient(
+      circle at var(--am-card-glare-x, 50%) var(--am-card-glare-y, 50%),
+      var(--color-accent-tint),
+      transparent 65%
+    );
+    pointer-events: none;
+    transition: opacity 300ms ease;
+  }
+
+  /* Il riflesso nasce quando arriva il mouse: @starting-style gli dà il punto di partenza della dissolvenza. */
+  @starting-style {
+    .am-card--tilt:hover .am-card__surface::before {
+      opacity: 0;
+    }
+  }
+}

@@ -9,7 +9,7 @@ Le tappe dalla creazione alla pubblicazione. Una tappa si spunta quando è verif
 - [x] 1. Il progetto nasce con Vite, React e TypeScript
 - [x] 2. Fondamenta editoriali: token, font ospitati in locale, tema chiaro e scuro con il cambio a cerchio
 - [x] 3. Button: varianti con union type e `children`
-- [ ] 4. Chip e Card: stato selezionato, composizione, card che si inclina
+- [x] 4. Chip e Card: stato selezionato, composizione, card che si inclina
 - [ ] 5. La vetrina: impaginazione, anteprime dal vivo, codice da copiare, linee che si disegnano scorrendo
 - [ ] 6. La rivista 3D in CSS: `perspective`, facce, luce simulata, trascinamento
 - [ ] 7. Tabs: frecce da tastiera e gestione del focus
@@ -62,3 +62,20 @@ Con `npm run dev` attivo premi «Tema scuro» con il mouse, poi con Tab e Invio:
 ### Da consolidare
 
 In `src/ButtonDemo.tsx` cambia `variant: "quiet"` in `variant: "link"`: VS Code sottolinea l'errore e `npm run typecheck` fallisce. Con `npm run dev` invece la pagina si aggiorna lo stesso, perché Vite traduce il codice senza controllare i tipi: il pulsante resta senza sottolineatura, perché nessuna regola CSS si chiama `am-button--link`. Rimetti `"quiet"`. Poi in `src/App.tsx` importa il Button (`import { Button } from "./components/Button/Button";`) e scrivi `<Button />` sotto `<ButtonDemo />`: l'errore dice che manca `children`. Correggilo in `<Button variant="primary" onClick={() => alert("Ciao")}>Prova</Button>` e premilo: l'`onClick` arriva al `<button>` vero grazie a `...rest`. Alla fine togli la riga e l'import.
+
+## Milestone 4 — Chip e Card: stato, composizione, movimento
+
+- **Il Chip è controllato:** non ricorda da solo se è acceso. Chi lo usa gli passa `selected` e lo cambia nell'`onClick`, come gli input controllati di Contrasto AA (`value` e `onChange`). Qui serve perché lo stato dei filtri appartiene alla vetrina: in `src/ChipCardDemo.tsx`, `showReady` e `showPlanned` decidono quali card si vedono. La lista visibile è un valore derivato (`CATALOG.filter(...)`), ricalcolato a ogni disegno, non un secondo stato. I dati del sommario stanno in `src/catalog.ts`, separati dalla grafica.
+- **`aria-pressed`, uno stato per gli occhi e per le orecchie:** il Chip è un `<button>` con `aria-pressed`, e gli screen reader dicono «premuto» o «non premuto». Il CSS colora il chip acceso con il selettore `[aria-pressed="true"]`: aspetto e annuncio vengono dalla stessa fonte e non possono andare in disaccordo.
+- **Non solo il colore:** il chip acceso mostra una spunta, un piccolo SVG con `aria-hidden="true"` (lo stato lo dice già `aria-pressed`). Con i colori a contrasto elevato di Windows gli sfondi spariscono e la spunta resta l'unica differenza, sufficiente. `{selected && (…)}` la disegna solo quando serve, come in Contrasto AA; quando compare fa un piccolo scatto, un'animazione CSS tolta con «Riduci movimento».
+- **Composizione con `children`:** nella Card, etichetta e titolo sono props perché hanno sempre la stessa forma; il contenuto arriva con `children` perché cambia: qui due paragrafi, domani un link o un Button. La Card non sa cosa ha dentro. Il titolo può essere `h2`, `h3` o `h4` (`headingLevel`, un union type di numeri): il livello giusto dipende da dove sta la card, e sotto un `h2` ci va un `h3`.
+- **La card che si inclina:** con `tilt`, al passaggio del mouse la card ruota verso il puntatore, al massimo di circa 6° in verticale e 7° in orizzontale, e un riflesso verde lo segue sotto il testo. Il JavaScript calcola dove sta il puntatore e scrive l'inclinazione in quattro custom properties con `style.setProperty`, senza passare dallo stato di React: cambiano decine di volte al secondo e non serve ridisegnare la card ogni volta. Il CSS le usa in `transform: perspective(900px) rotateX(…) rotateY(…)`. Con il dito (`pointerType` diverso da `"mouse"`), sui dispositivi senza mouse (`hover: hover`) o con «Riduci movimento» la card resta piatta. Il riflesso esiste solo mentre il mouse è sopra la card e compare in dissolvenza grazie a `@starting-style`.
+- **Gli handler di chi usa la card:** la Card ha già i suoi `onPointerMove` e `onPointerLeave`. Se chi la usa ne passa altri, vengono chiamati prima dell'inclinazione invece di sparire.
+- **Margini con peso zero:** `:where(.am-card__body) > *` toglie i margini a ciò che sta nella card. `:where()` dà alla regola specificità zero, così la vetrina può cambiarla: `.catalog__state` usa `margin-top: auto` per stare in fondo alla card.
+- **Token nuovi:** `--color-tint` e `--color-accent-tint` sono velature all'8% fatte con `color-mix()` e seguono il tema come gli altri colori. `--control-height-small` (32px) è l'altezza dei chip, sopra i 24px che le WCAG 2.2 chiedono per gli obiettivi da toccare (criterio 2.5.8). Anche al centro del riflesso ogni testo supera 4,5:1: il valore più basso è l'etichetta verde nel tema chiaro, 4,8:1.
+- **Due cose trovate dalle verifiche:** axe-core non riusciva a controllare il contrasto dei testi nelle card, perché il riflesso esisteva anche a riposo, invisibile; ora nasce solo al passaggio del mouse. E se la pagina è scorsa fino in fondo, spegnere un filtro accorcia la lista: il browser riporta su lo scorrimento e il contenuto scende sotto il mouse. Succede solo in fondo alla pagina, e nella vetrina dopo questa sezione ci sarà altro.
+- **Il peso:** JavaScript 70,8 kB compressi (1,1 in più), CSS 3 kB.
+
+### Da consolidare
+
+In `src/ChipCardDemo.tsx` cambia `useState(true)` di `showPlanned` in `useState(false)`: all'apertura «In arrivo» è spento e le card sono 3. Rimetti `true`. Poi in DevTools, pannello Elements, seleziona il chip «Pronti» e premilo: `aria-pressed` passa da `"true"` a `"false"`, e nel pannello Accessibility lo stato «Pressed» cambia con lui. Infine, dentro la `<Card>` di `ChipCardDemo.tsx`, aggiungi `<Button variant="quiet">Prova</Button>` (con l'import): compare in tutte le card senza toccare `Card.tsx`. Poi toglilo.

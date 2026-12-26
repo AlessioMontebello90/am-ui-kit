@@ -17,6 +17,8 @@
   --color-accent: light-dark(#0b7a4b, #4fd49a); /* verde bosco: 5,38:1 e 10,08:1 */
   --color-accent-hover: light-dark(#08603b, #7be0b4); /* accento al passaggio del mouse: 7,64:1 e 11,83:1 */
   --color-on-accent: light-dark(#ffffff, #111111); /* testo sopra l'accento: 5,38:1 e 10,08:1 */
+  --color-tint: color-mix(in srgb, var(--color-ink) 8%, transparent); /* velatura al passaggio del mouse */
+  --color-accent-tint: color-mix(in srgb, var(--color-accent) 8%, transparent); /* riflesso verde sulle card */
 
   /* Caratteri: dopo il primo nome, quelli da usare finché il font non è arrivato */
   --font-display: "Fraunces Variable", Georgia, serif;
@@ -54,6 +56,8 @@
 
   /* Controlli: alti almeno 44px, per toccarli bene anche con il dito */
   --control-height: 2.75rem;
+  /* Controlli piccoli come i chip: 32px, sopra i 24px minimi delle WCAG 2.2 (criterio 2.5.8) */
+  --control-height-small: 2rem;
 
   /* Movimento */
   --duration-fast: 150ms;
