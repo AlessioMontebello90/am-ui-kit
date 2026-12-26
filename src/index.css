@@ -96,10 +96,22 @@ code {
   background: currentColor;
 }
 
-/* Apertura */
+/* Apertura: il titolo e, accanto, la rivista in 3D (sul telefono la rivista va sotto il titolo) */
 .hero {
-  max-width: 46rem;
+  display: grid;
+  align-items: center;
+  gap: var(--space-xl);
   padding-block: var(--space-2xl);
+}
+
+.hero__text {
+  max-width: 46rem;
+}
+
+@media (min-width: 64rem) {
+  .hero {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
 }
 
 .kicker {

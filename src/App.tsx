@@ -1,4 +1,5 @@
 import { CatalogSection } from "./CatalogSection";
+import { Magazine } from "./magazine/Magazine";
 import { Showcase } from "./Showcase";
 import { ThemeToggle } from "./ThemeToggle";
 
@@ -12,15 +13,18 @@ export function App() {
 
       <main>
         <div className="hero">
-          <p className="kicker">Design system · React</p>
-          <h1>
-            Componenti React, impaginati come una <em>rivista</em>.
-          </h1>
-          <p className="deck">
-            Button, Chip, Card, Tabs e Dialog: da provare dal vivo, con il codice da copiare e le note di
-            accessibilità.
-          </p>
-          <p className="status">In costruzione</p>
+          <div className="hero__text">
+            <p className="kicker">Design system · React</p>
+            <h1>
+              Componenti React, impaginati come una <em>rivista</em>.
+            </h1>
+            <p className="deck">
+              Button, Chip, Card, Tabs e Dialog: da provare dal vivo, con il codice da copiare e le note di
+              accessibilità.
+            </p>
+            <p className="status">In costruzione</p>
+          </div>
+          <Magazine />
         </div>
 
         <CatalogSection />
