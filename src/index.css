@@ -10,6 +10,13 @@ html {
   -webkit-text-size-adjust: 100%;
 }
 
+/* I link interni (sommario e schede) scorrono morbidi, ma non con «Riduci movimento». */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
 body {
   margin: 0;
   background: var(--color-paper);
@@ -29,6 +36,24 @@ body {
   outline-offset: var(--focus-offset);
 }
 
+a {
+  color: inherit;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.3em;
+}
+
+@media (hover: hover) {
+  a:hover {
+    text-decoration-color: var(--color-accent);
+    text-decoration-thickness: 2px;
+  }
+}
+
+code {
+  font-family: var(--font-code);
+  font-size: 0.875em;
+}
+
 .page {
   max-width: 74rem;
   margin-inline: auto;
@@ -46,7 +71,8 @@ body {
   border-bottom: var(--line-double);
 }
 
-.masthead__title {
+.masthead__title,
+.colophon__title {
   margin: 0;
   font-family: var(--font-display);
   font-size: 1.5rem;
@@ -119,7 +145,31 @@ h1 em {
   text-transform: uppercase;
 }
 
-/* Prova dei componenti: una sezione per componente, divisa dalle altre da una linea */
+/* Sezioni: l'etichetta con la linea, il titolo e due righe di sommario */
+.section {
+  padding-block: var(--space-xl) var(--space-2xl);
+  scroll-margin-top: var(--space-m);
+}
+
+.section-head__kicker {
+  display: flex;
+  align-items: center;
+  gap: var(--space-s);
+  margin: 0 0 var(--space-s);
+  color: var(--color-accent);
+  font-size: var(--text-label);
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.section-head__rule {
+  flex: 1;
+  /* Un bordo e non uno sfondo: resta visibile anche con i colori a contrasto elevato, che tolgono gli sfondi. */
+  border-top: var(--line-strong);
+  transform-origin: left center;
+}
+
 h2 {
   margin: 0;
   font-family: var(--font-display);
@@ -129,78 +179,31 @@ h2 {
   letter-spacing: -0.01em;
 }
 
-.specimen {
-  padding-block: var(--space-xl) var(--space-2xl);
-  border-top: var(--line-strong);
-}
-
-.specimen__intro {
+.section-head__lead {
   max-width: 60ch;
   margin: var(--space-s) 0 0;
   color: var(--color-ink-muted);
 }
 
-.specimen__list {
-  margin: var(--space-xl) 0 0;
-  padding: 0;
-  list-style: none;
+/* La linea si disegna da sinistra mentre la sezione entra nello schermo: la guida lo scorrimento, non il tempo.
+   Dove il browser non lo sa fare, o con «Riduci movimento», la linea è già intera. */
+@keyframes draw-line {
+  from {
+    transform: scaleX(0);
+  }
 }
 
-.specimen__row {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-m) var(--space-xl);
-  padding-block: var(--space-l);
-  border-top: var(--line-thin);
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .section-head__rule {
+      animation: draw-line linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 40%;
+    }
+  }
 }
 
-.specimen__row:last-child {
-  border-bottom: var(--line-thin);
-}
-
-.specimen__text {
-  flex: 1 1 18rem;
-}
-
-.specimen__text code {
-  font-family: var(--font-code);
-  font-size: var(--text-small);
-}
-
-.specimen__text p {
-  max-width: 44ch;
-  margin: var(--space-2xs) 0 0;
-  color: var(--color-ink-muted);
-}
-
-.specimen__states {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-m) var(--space-l);
-}
-
-.specimen__state {
-  display: grid;
-  justify-items: start;
-  gap: var(--space-2xs);
-}
-
-.specimen__caption {
-  color: var(--color-ink-muted);
-  font-size: var(--text-label);
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-}
-
-.specimen__status {
-  margin: var(--space-l) 0 0;
-  color: var(--color-ink-muted);
-  font-size: var(--text-small);
-}
-
-/* Filtri e sommario: i chip accendono e spengono le card */
+/* Sommario: i chip filtrano le card */
 .filters {
   display: flex;
   flex-wrap: wrap;
@@ -217,6 +220,12 @@ h2 {
   text-transform: uppercase;
 }
 
+.filters__count {
+  margin: var(--space-l) 0 0;
+  color: var(--color-ink-muted);
+  font-size: var(--text-small);
+}
+
 .catalog {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr));
@@ -230,13 +239,155 @@ h2 {
   display: grid;
 }
 
-.catalog__state {
+.catalog__foot {
+  align-self: stretch; /* la linea sopra attraversa tutta la card */
   margin-top: auto;
   padding-top: var(--space-s);
   border-top: var(--line-thin);
   color: var(--color-ink);
   font-size: var(--text-small);
   font-weight: 600;
+}
+
+/* Il link si allarga su tutta la card (che ha position: relative): si apre la scheda cliccando ovunque. */
+.catalog__link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+/* Schede: anteprima e codice a sinistra, note di accessibilità a destra (una sotto l'altra sul telefono) */
+.showcase {
+  display: grid;
+  gap: var(--space-xl);
+  margin-top: var(--space-xl);
+}
+
+@media (min-width: 64rem) {
+  .showcase {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
+    align-items: start;
+  }
+}
+
+.showcase__demo {
+  border: var(--line-thin);
+}
+
+.showcase__label,
+.showcase__notes h3 {
+  margin: 0;
+  font-family: var(--font-text);
+  font-size: var(--text-label);
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.showcase__label {
+  padding: var(--space-xs) var(--space-m);
+  border-bottom: var(--line-thin);
+  color: var(--color-ink-muted);
+}
+
+.showcase__stage {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-m);
+  padding: var(--space-xl) var(--space-l);
+}
+
+.showcase__stage > .am-card {
+  flex: 0 1 24rem;
+}
+
+.showcase__notes h3 {
+  margin-bottom: var(--space-s);
+}
+
+.showcase__notes ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.showcase__notes li {
+  padding-block: var(--space-s);
+  border-top: var(--line-thin);
+  color: var(--color-ink-muted);
+}
+
+.showcase__notes li:last-child {
+  border-bottom: var(--line-thin);
+}
+
+.showcase__notes code {
+  color: var(--color-ink);
+}
+
+/* Il codice da copiare */
+.code-block {
+  border-top: var(--line-thin);
+}
+
+.code-block__bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 var(--space-m);
+  padding-inline: var(--space-m) var(--space-xs);
+}
+
+.code-block__file {
+  margin: 0;
+  font-family: var(--font-code);
+  font-size: var(--text-small);
+}
+
+.code-block__status {
+  margin: 0 0 0 auto;
+  color: var(--color-ink-muted);
+  font-size: var(--text-small);
+}
+
+/* Le righe lunghe vanno a capo invece di uscire dal riquadro: niente scorrimento orizzontale sul telefono. */
+.code-block__code {
+  margin: 0;
+  padding: var(--space-m);
+  border-top: var(--line-thin);
+  background: var(--color-tint);
+  font-family: var(--font-code);
+  font-size: var(--text-small);
+  line-height: 1.6;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  tab-size: 2;
+}
+
+.code-block__code code {
+  font-size: inherit;
+}
+
+/* Colophon: chi ha fatto la rivista e con cosa */
+.colophon {
+  padding-block: var(--space-l) var(--space-2xl);
+  border-top: var(--line-double);
+  color: var(--color-ink-muted);
+  font-size: var(--text-small);
+}
+
+.colophon__title {
+  margin-bottom: var(--space-s);
+  color: var(--color-ink);
+}
+
+.colophon p {
+  max-width: 60ch;
+}
+
+.colophon p:not(.colophon__title) {
+  margin: 0 0 var(--space-xs);
 }
 
 /* Cambio di tema: niente dissolvenza, la pagina nuova si apre a cerchio (l'animazione è in ThemeToggle.tsx) */

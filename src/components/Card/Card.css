@@ -39,6 +39,8 @@
   display: flex;
   flex: 1;
   flex-direction: column;
+  /* Il contenuto resta a sinistra, come nel resto della pagina: un pulsante non si allarga a tutta la card. */
+  align-items: flex-start;
   gap: var(--space-s);
   margin-top: var(--space-2xs);
   color: var(--color-ink-muted);

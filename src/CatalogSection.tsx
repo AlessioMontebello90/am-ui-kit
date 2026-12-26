@@ -2,21 +2,22 @@ import { useState } from "react";
 import { CATALOG } from "./catalog";
 import { Card } from "./components/Card/Card";
 import { Chip } from "./components/Chip/Chip";
+import { SectionHead } from "./SectionHead";
 
-/** Prova di Chip e Card: i chip filtrano il sommario dei componenti. La vetrina completa arriva nella tappa 5. */
-export function ChipCardDemo() {
+/** Il sommario: i chip filtrano i componenti, le card dei componenti pronti portano alla loro scheda. */
+export function CatalogSection() {
   const [showReady, setShowReady] = useState(true);
   const [showPlanned, setShowPlanned] = useState(true);
   const visible = CATALOG.filter((entry) => (entry.ready ? showReady : showPlanned));
 
   return (
-    <section className="specimen" aria-labelledby="chip-card-title">
-      <p className="kicker">Componenti 02 e 03</p>
-      <h2 id="chip-card-title">Chip e Card</h2>
-      <p className="specimen__intro">
-        I chip filtrano il sommario: accendili e spegnili con un clic, oppure con Tab e Spazio. Con il mouse, le
-        card si inclinano verso il puntatore.
-      </p>
+    <section className="section" id="sommario" aria-labelledby="sommario-title">
+      <SectionHead
+        titleId="sommario-title"
+        kicker="In questo numero"
+        title="Sommario"
+        lead="I componenti di AM UI. Filtrali con i chip e apri la scheda di quelli pronti."
+      />
 
       <div className="filters" role="group" aria-labelledby="filters-label">
         <span className="filters__label" id="filters-label">
@@ -30,7 +31,7 @@ export function ChipCardDemo() {
         </Chip>
       </div>
 
-      <p className="specimen__status" role="status">
+      <p className="filters__count" role="status">
         {visible.length === 0
           ? "Nessun componente da mostrare: accendi almeno un filtro."
           : `Mostrati ${visible.length} componenti su ${CATALOG.length}.`}
@@ -39,10 +40,19 @@ export function ChipCardDemo() {
       {visible.length > 0 && (
         <ul className="catalog">
           {visible.map((entry) => (
-            <li key={entry.number}>
-              <Card kicker={`Componente ${entry.number}`} heading={entry.name} tilt>
+            <li key={entry.id}>
+              <Card kicker={`Componente ${entry.number}`} heading={entry.name} tilt={entry.ready}>
                 <p>{entry.description}</p>
-                <p className="catalog__state">{entry.ready ? "Pronto" : "In arrivo"}</p>
+                {entry.ready ? (
+                  <p className="catalog__foot">
+                    <a className="catalog__link" href={`#${entry.id}`}>
+                      Scheda di {entry.name}
+                      <span aria-hidden="true"> →</span>
+                    </a>
+                  </p>
+                ) : (
+                  <p className="catalog__foot">In arrivo</p>
+                )}
               </Card>
             </li>
           ))}

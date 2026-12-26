@@ -1,5 +1,5 @@
-import { ButtonDemo } from "./ButtonDemo";
-import { ChipCardDemo } from "./ChipCardDemo";
+import { CatalogSection } from "./CatalogSection";
+import { Showcase } from "./Showcase";
 import { ThemeToggle } from "./ThemeToggle";
 
 export function App() {
@@ -23,9 +23,22 @@ export function App() {
           <p className="status">In costruzione</p>
         </div>
 
-        <ButtonDemo />
-        <ChipCardDemo />
+        <CatalogSection />
+        <Showcase />
       </main>
+
+      <footer className="colophon">
+        <p className="colophon__title">AM UI · N° 01</p>
+        <p>
+          A cura di Alessio Montebello. Composto in Fraunces e Instrument Sans, costruito con React, TypeScript e
+          Vite.
+        </p>
+        <p>
+          <a href="#sommario">
+            Torna al sommario<span aria-hidden="true"> ↑</span>
+          </a>
+        </p>
+      </footer>
     </div>
   );
 }
