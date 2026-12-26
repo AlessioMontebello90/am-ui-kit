@@ -1,4 +1,4 @@
-import { BUTTON, CARD, CHIP } from "./catalog";
+import { BUTTON, CARD, CHIP, TABS } from "./catalog";
 import { ComponentSection } from "./ComponentSection";
 // Ogni esempio arriva due volte: come componente, per l'anteprima, e come testo (?raw), per il codice da copiare.
 import { ButtonExample } from "./examples/ButtonExample";
@@ -7,6 +7,8 @@ import { CardExample } from "./examples/CardExample";
 import cardCode from "./examples/CardExample.tsx?raw";
 import { ChipExample } from "./examples/ChipExample";
 import chipCode from "./examples/ChipExample.tsx?raw";
+import { TabsExample } from "./examples/TabsExample";
+import tabsCode from "./examples/TabsExample.tsx?raw";
 
 /** Le schede dei componenti pronti. */
 export function Showcase() {
@@ -58,6 +60,25 @@ export function Showcase() {
           </>,
           "Si inclina solo con il mouse: con il dito o con «Riduci movimento» resta ferma.",
           "Il riflesso sta sotto il testo: anche nel punto più chiaro il contrasto resta sopra 4,5:1.",
+        ]}
+      />
+
+      <ComponentSection
+        entry={TABS}
+        file="TabsExample.tsx"
+        code={tabsCode}
+        preview={<TabsExample />}
+        notes={[
+          "Con Tab si entra nella linguetta scelta; un altro Tab porta al pannello, saltando le altre linguette.",
+          "Le frecce ← e → passano alla linguetta vicina e la aprono subito, perché il pannello è già pronto; dall'ultima si torna alla prima. Home e Fine (sul Mac Fn + ← e Fn + →) portano alla prima e all'ultima.",
+          "Con Alt, Ctrl o Cmd premuti le frecce restano al browser: Alt + ← (Cmd + ← sul Mac) torna ancora alla pagina precedente.",
+          <>
+            <code>aria-selected</code> dice agli screen reader quale linguetta è scelta; <code>aria-controls</code> e{" "}
+            <code>aria-labelledby</code> collegano linguette e pannelli, con id creati da <code>useId</code>: unici
+            anche con più Tabs nella stessa pagina.
+          </>,
+          "La linguetta scelta si riconosce dalla linea spessa, non solo dal colore: è un bordo, e resta con i colori a contrasto elevato.",
+          "Con «Riduci movimento» la linea compare senza disegnarsi.",
         ]}
       />
     </>

@@ -1,0 +1,84 @@
+/* Tabs di AM UI: linguette su una linea sottile, con una linea spessa sotto quella scelta. Usa solo i token di tokens.css. */
+
+.am-tabs__list {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: var(--space-l);
+  border-bottom: var(--line-thin);
+}
+
+.am-tabs__tab {
+  box-sizing: border-box;
+  position: relative;
+  min-height: var(--control-height);
+  padding: var(--space-xs) 0;
+  border: 0;
+  background: transparent;
+  color: var(--color-ink-muted);
+  font-family: var(--font-text);
+  font-size: var(--text-body);
+  font-weight: 600;
+  line-height: 1.2;
+  cursor: pointer;
+  transition: color var(--duration-fast) ease;
+}
+
+.am-tabs__tab:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: var(--focus-offset);
+}
+
+/* Scelta: lo stato letto dagli screen reader (aria-selected) è lo stesso che decide l'aspetto. */
+.am-tabs__tab[aria-selected="true"] {
+  color: var(--color-ink);
+}
+
+/* La linea spessa copre quella sottile della lista. È un bordo e non uno sfondo, così resta con i colori
+   a contrasto elevato. Si disegna da sinistra, come le linee delle sezioni, e si ritira quando si cambia. */
+.am-tabs__tab::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: -1px;
+  left: 0;
+  border-bottom: 3px solid var(--color-ink);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform var(--duration-medium) var(--ease-out);
+}
+
+.am-tabs__tab[aria-selected="true"]::after {
+  transform: scaleX(1);
+}
+
+/* Un margine e non un padding: il contorno del focus resta nello spazio vuoto, lontano dalle linee. */
+.am-tabs__panel {
+  margin-top: var(--space-l);
+}
+
+.am-tabs__panel:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: var(--focus-offset);
+}
+
+/* Toglie i margini esterni al contenuto; con :where() la regola pesa zero, come nella Card. */
+:where(.am-tabs__panel) > :first-child {
+  margin-top: 0;
+}
+
+:where(.am-tabs__panel) > :last-child {
+  margin-bottom: 0;
+}
+
+@media (hover: hover) {
+  .am-tabs__tab:hover {
+    color: var(--color-ink);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .am-tabs__tab,
+  .am-tabs__tab::after {
+    transition: none;
+  }
+}

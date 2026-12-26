@@ -61,6 +61,7 @@
 
   /* Movimento */
   --duration-fast: 150ms;
+  --duration-medium: 250ms; /* movimenti che si devono vedere, come una linea che si disegna */
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 }
 

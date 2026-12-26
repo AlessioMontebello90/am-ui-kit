@@ -32,12 +32,12 @@ export const CARD: CatalogEntry = {
   ready: true,
 };
 
-const TABS: CatalogEntry = {
+export const TABS: CatalogEntry = {
   id: "tabs",
   number: "04",
   name: "Tabs",
   description: "Pannelli da sfogliare anche con le frecce della tastiera.",
-  ready: false,
+  ready: true,
 };
 
 const DIALOG: CatalogEntry = {
