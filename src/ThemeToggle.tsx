@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { flushSync } from "react-dom";
+import { Button } from "./components/Button/Button";
 import { applyTheme, currentTheme, type Theme } from "./theme";
 
 /** Il pulsante del tema: il nuovo tema si apre a cerchio, partendo dal pulsante. */
@@ -45,13 +46,13 @@ export function ThemeToggle() {
   }
 
   return (
-    <button
-      type="button"
+    <Button
+      variant="quiet"
       className="theme-toggle"
       aria-pressed={isDark}
       onClick={(event) => switchTheme(event.currentTarget)}
     >
       Tema scuro
-    </button>
+    </Button>
   );
 }

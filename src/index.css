@@ -55,29 +55,8 @@ body {
   letter-spacing: 0.02em;
 }
 
-.theme-toggle {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-xs);
-  min-height: 2.75rem; /* area da toccare di almeno 44px */
-  padding: 0 var(--space-2xs);
-  border: 0;
-  background: none;
-  color: inherit;
-  font-family: var(--font-text);
-  font-size: var(--text-small);
-  font-weight: 600;
-  text-decoration: underline 1px;
-  text-underline-offset: 0.3em;
-  cursor: pointer;
-  transition: text-decoration-color var(--duration-fast) ease;
-}
-
-.theme-toggle:hover {
-  text-decoration-color: var(--color-accent);
-}
-
-/* L'icona è un cerchio disegnato dal CSS: pieno a metà con il tema chiaro, tutto pieno con lo scuro. */
+/* Il pulsante del tema è un Button "quiet": qui c'è solo la sua icona, un cerchio disegnato dal CSS,
+   pieno a metà con il tema chiaro e tutto pieno con lo scuro. */
 .theme-toggle::before {
   content: "";
   width: 0.9em;
@@ -140,15 +119,90 @@ h1 em {
   text-transform: uppercase;
 }
 
+/* Prova dei componenti: una sezione per componente, divisa dalle altre da una linea */
+h2 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--text-section);
+  font-weight: 400;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+}
+
+.specimen {
+  padding-block: var(--space-xl) var(--space-2xl);
+  border-top: var(--line-strong);
+}
+
+.specimen__intro {
+  max-width: 60ch;
+  margin: var(--space-s) 0 0;
+  color: var(--color-ink-muted);
+}
+
+.specimen__list {
+  margin: var(--space-xl) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.specimen__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-m) var(--space-xl);
+  padding-block: var(--space-l);
+  border-top: var(--line-thin);
+}
+
+.specimen__row:last-child {
+  border-bottom: var(--line-thin);
+}
+
+.specimen__text {
+  flex: 1 1 18rem;
+}
+
+.specimen__text code {
+  font-family: var(--font-code);
+  font-size: var(--text-small);
+}
+
+.specimen__text p {
+  max-width: 44ch;
+  margin: var(--space-2xs) 0 0;
+  color: var(--color-ink-muted);
+}
+
+.specimen__states {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-m) var(--space-l);
+}
+
+.specimen__state {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-2xs);
+}
+
+.specimen__caption {
+  color: var(--color-ink-muted);
+  font-size: var(--text-label);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.specimen__status {
+  margin: var(--space-l) 0 0;
+  color: var(--color-ink-muted);
+  font-size: var(--text-small);
+}
+
 /* Cambio di tema: niente dissolvenza, la pagina nuova si apre a cerchio (l'animazione è in ThemeToggle.tsx) */
 ::view-transition-old(root),
 ::view-transition-new(root) {
   animation: none;
   mix-blend-mode: normal;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .theme-toggle {
-    transition: none;
-  }
 }

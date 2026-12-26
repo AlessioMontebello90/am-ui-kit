@@ -1,0 +1,94 @@
+/* Button di AM UI: usa solo i token di tokens.css. */
+
+.am-button {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-xs);
+  min-height: var(--control-height);
+  padding: var(--space-xs) var(--space-l);
+  /* Trasparente, ma diventa visibile con i colori a contrasto elevato di Windows. */
+  border: 1px solid transparent;
+  border-radius: var(--radius);
+  background: transparent;
+  color: var(--color-ink);
+  font-family: var(--font-text);
+  font-size: var(--text-body);
+  font-weight: 600;
+  line-height: 1.2;
+  text-align: center;
+  cursor: pointer;
+  transition:
+    background-color var(--duration-fast) ease,
+    border-color var(--duration-fast) ease,
+    color var(--duration-fast) ease,
+    text-decoration-color var(--duration-fast) ease,
+    transform var(--duration-fast) var(--ease-out);
+}
+
+.am-button:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: var(--focus-offset);
+}
+
+.am-button:enabled:active {
+  transform: translateY(1px);
+}
+
+.am-button:disabled {
+  color: var(--color-ink-muted);
+  cursor: not-allowed;
+}
+
+/* primary: pieno, nel colore d'accento */
+.am-button--primary {
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+  color: var(--color-on-accent);
+}
+
+.am-button--primary:disabled {
+  background: var(--color-line);
+  border-color: var(--color-line);
+}
+
+/* secondary: solo il contorno */
+.am-button--secondary {
+  border-color: var(--color-ink);
+}
+
+.am-button--secondary:disabled {
+  border-color: var(--color-line);
+}
+
+/* quiet: testo sottolineato, come un link */
+.am-button--quiet {
+  padding-inline: var(--space-2xs);
+  text-decoration: underline 1px;
+  text-underline-offset: 0.3em;
+}
+
+/* Solo con mouse o trackpad: su un telefono lo stato resterebbe acceso dopo il tocco. */
+@media (hover: hover) {
+  .am-button--primary:enabled:hover {
+    background: var(--color-accent-hover);
+    border-color: var(--color-accent-hover);
+  }
+
+  .am-button--secondary:enabled:hover {
+    background: var(--color-ink);
+    color: var(--color-paper);
+  }
+
+  .am-button--quiet:enabled:hover {
+    text-decoration-color: var(--color-accent);
+    text-decoration-thickness: 2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .am-button {
+    transition: none;
+  }
+}

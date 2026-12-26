@@ -8,7 +8,7 @@ Le tappe dalla creazione alla pubblicazione. Una tappa si spunta quando è verif
 
 - [x] 1. Il progetto nasce con Vite, React e TypeScript
 - [x] 2. Fondamenta editoriali: token, font ospitati in locale, tema chiaro e scuro con il cambio a cerchio
-- [ ] 3. Button: varianti con union type e `children`
+- [x] 3. Button: varianti con union type e `children`
 - [ ] 4. Chip e Card: stato selezionato, composizione, card che si inclina
 - [ ] 5. La vetrina: impaginazione, anteprime dal vivo, codice da copiare, linee che si disegnano scorrendo
 - [ ] 6. La rivista 3D in CSS: `perspective`, facce, luce simulata, trascinamento
@@ -47,3 +47,18 @@ Con `npm run dev` attivo apri la pagina: il tuo Mac è in modalità scura, quind
 ### Da consolidare
 
 Con `npm run dev` attivo premi «Tema scuro» con il mouse, poi con Tab e Invio: il cerchio parte sempre dal pulsante. In DevTools, nel pannello Application → Local Storage, trovi `am-ui-theme`: cancellalo e ricarica, e la pagina torna al tema del Mac. Infine in `src/components/tokens.css` cambia il secondo colore di `--color-accent` in `#ff7a6e`: nel tema scuro l'etichetta e la parola «rivista» diventano color corallo, nel chiaro non cambia nulla. Rimetti `#4fd49a`.
+
+## Milestone 3 — Button: varianti con union type e `children`
+
+- **Il primo componente:** `src/components/Button/` contiene `Button.tsx` e `Button.css`, e il `.tsx` importa il suo CSS: chi usa il Button riceve anche i suoi stili, senza doverci pensare. Le classi hanno il prefisso `am-` (`am-button`, `am-button--primary`): il CSS di una libreria vale per tutta la pagina, e il prefisso evita scontri con le classi di chi la usa.
+- **Union type per le varianti:** `type ButtonVariant = "primary" | "secondary" | "quiet"` dice che `variant` può valere solo una di queste tre parole. `variant="primay"` è un errore di tipo, segnalato da VS Code e da `npm run typecheck` con il suggerimento «Did you mean "primary"?». La variante diventa la classe `am-button--${variant}`: tre valori possibili, tre regole CSS. Lo stesso tipo controlla anche l'elenco degli esempi in `src/ButtonDemo.tsx`. Anche React usa gli union type: la prop `type` di un pulsante accetta solo `"button" | "submit" | "reset"`.
+- **`children`, il contenuto tra i tag:** in `<Button>Salva</Button>` la parola «Salva» arriva al componente come prop `children`, di tipo `ReactNode` (testo, altri elementi o tutti e due). Nel nostro tipo è obbligatoria: `<Button />` senza testo è un errore, perché un pulsante senza nome non si capisce, né a vista né con uno screen reader.
+- **Tutto quello che accetta un `<button>`:** `ComponentProps<"button">` è il tipo di tutte le props di un `<button>` di React (`onClick`, `disabled`, `aria-pressed`, …) e `&` gli aggiunge le nostre due. Nei parametri, `...rest` raccoglie le props che non abbiamo nominato e `{...rest}` le passa al `<button>` vero: così `onClick` e `disabled` funzionano senza riscriverli uno per uno. Il pulsante del tema ora è un `<Button variant="quiet">` con `aria-pressed`, `onClick` e una classe in più per la sua icona; le classi si sommano, non si sostituiscono.
+- **Valori predefiniti:** nei parametri, `variant = "secondary"` e `type = "button"` valgono quando chi usa il Button non li scrive. `"secondary"` perché l'azione principale va scelta apposta. `type="button"` perché un `<button>` dentro un modulo, se non dici altro, lo invia (`type="submit"`): un errore classico. Per inviare un modulo si scrive `type="submit"`.
+- **Ogni stato, solo con i token:** normale, passaggio del mouse, focus da tastiera, pressione (il pulsante scende di 1px) e disattivato. Due token nuovi: `--color-accent-hover` (7,64:1 e 11,83:1) e `--control-height`, l'altezza minima di 44px. I disattivati restano leggibili (4,5:1, anche se le WCAG non lo chiedono) e Tab li salta. Gli stili al passaggio del mouse stanno dentro `@media (hover: hover)`: su un telefono, dopo un tocco, il pulsante resterebbe "acceso". Il bordo trasparente diventa visibile con i colori a contrasto elevato di Windows, che tolgono gli sfondi. Il contorno del focus è scritto anche in `Button.css`: il componente non si affida alla regola della vetrina.
+- **La prova nella pagina:** `src/ButtonDemo.tsx` mostra le tre varianti, attive e disattivate, e una riga `role="status"` che dice quale pulsante hai premuto. È provvisoria: la vetrina vera arriva nella tappa 5.
+- **Il peso:** JavaScript 69,7 kB compressi (0,6 in più), CSS 2,3 kB.
+
+### Da consolidare
+
+In `src/ButtonDemo.tsx` cambia `variant: "quiet"` in `variant: "link"`: VS Code sottolinea l'errore e `npm run typecheck` fallisce. Con `npm run dev` invece la pagina si aggiorna lo stesso, perché Vite traduce il codice senza controllare i tipi: il pulsante resta senza sottolineatura, perché nessuna regola CSS si chiama `am-button--link`. Rimetti `"quiet"`. Poi in `src/App.tsx` importa il Button (`import { Button } from "./components/Button/Button";`) e scrivi `<Button />` sotto `<ButtonDemo />`: l'errore dice che manca `children`. Correggilo in `<Button variant="primary" onClick={() => alert("Ciao")}>Prova</Button>` e premilo: l'`onClick` arriva al `<button>` vero grazie a `...rest`. Alla fine togli la riga e l'import.

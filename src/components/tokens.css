@@ -15,6 +15,7 @@
   --color-ink-muted: light-dark(#5c5c5c, #a3a3a3); /* testo secondario: 6,68:1 e 7,48:1 */
   --color-line: light-dark(#d4d4d4, #3a3a3a); /* linee sottili, solo decorative */
   --color-accent: light-dark(#0b7a4b, #4fd49a); /* verde bosco: 5,38:1 e 10,08:1 */
+  --color-accent-hover: light-dark(#08603b, #7be0b4); /* accento al passaggio del mouse: 7,64:1 e 11,83:1 */
   --color-on-accent: light-dark(#ffffff, #111111); /* testo sopra l'accento: 5,38:1 e 10,08:1 */
 
   /* Caratteri: dopo il primo nome, quelli da usare finché il font non è arrivato */
@@ -50,6 +51,9 @@
   /* Focus da tastiera: l'accento supera 3:1 su entrambi gli sfondi */
   --focus-ring: 2px solid var(--color-accent);
   --focus-offset: 3px;
+
+  /* Controlli: alti almeno 44px, per toccarli bene anche con il dito */
+  --control-height: 2.75rem;
 
   /* Movimento */
   --duration-fast: 150ms;
